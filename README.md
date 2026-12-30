@@ -2,6 +2,8 @@
 
 [Play on GitHub Pages](https://berend.github.io/bury-everything/)
 
+<img src="screenshot.png" width="420" alt="Bury Everything level 5 with an orange block beside the pit, four evidence pieces and touch controls">
+
 Roll each piece into the hole and leave a level surface. Use **WASD** or the arrow keys to roll, **Q/E** to spin, **Z** to undo and **R** to restart. The on-screen buttons work on touchscreens. Progress is saved in this browser.
 
 Run `python3 -m http.server 8000` and open `http://localhost:8000`. No build step or runtime dependencies. Run the puzzle tests with `node --test engine.test.js` (Node 24).
