@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bury Everything</title>
+  <link rel="icon" href="shovel.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="city" aria-hidden="true"></canvas>
+  <header>
+    <h1><img src="shovel.svg" alt="">BURY <span>EVERYTHING</span></h1>
+    <nav>
+      <button id="levels" aria-label="Levels"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></svg><span>Levels</span></button>
+      <button id="sound" aria-label="Sound" title="Toggle sound"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M2 9h4l6-5v16l-6-5H2z"/><path id="waves" stroke="currentColor" fill="none" stroke-width="2" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+      <button id="help" aria-label="How to play">?</button>
+    </nav>
+  </header>
+  <main>
+    <section class="stage">
+      <div class="status">
+        <h2>Level <span id="number"></span></h2>
+        <div id="progress"></div>
+      </div>
+      <canvas id="board" width="1720" height="1200" aria-label="Isometric puzzle board"></canvas>
+      <div class="actions">
+        <button id="undo" title="Undo (Z)"><svg viewBox="0 0 24 24"><path d="M9 5l-6 6 6 6M4 11h10q7 0 7 8" /></svg>Undo</button>
+        <button id="restart" title="Restart (R)"><svg viewBox="0 0 24 24"><path d="M4 4v7h7M4 11a8 8 0 1 1 2 7"/></svg>Restart</button>
+      </div>
+    </section>
+    <aside>
+      <section class="talk">
+        <img src="fixer.svg" alt="The Fixer">
+        <div><h3>The Fixer</h3><p id="quote" aria-live="polite"></p></div>
+        <button id="next" hidden>Next level →</button>
+      </section>
+      <section class="queue">
+        <h3>Evidence <small id="count"></small></h3>
+        <div id="pieces"></div>
+      </section>
+      <section class="controls">
+        <h3>Controls</h3>
+        <div id="pad"></div>
+        <div class="legend"><span>Roll</span><span>Rotate</span></div>
+      </section>
+    </aside>
+  </main>
+  <dialog>
+    <button id="close" aria-label="Close">×</button>
+    <h2 id="title"></h2>
+    <div id="content"></div>
+  </dialog>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
