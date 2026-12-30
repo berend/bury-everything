@@ -30,9 +30,9 @@ export const levels = [
     name: "Switchbacks",
     hole: pit(3, 3, 4, 4),
     pieces: [
-      [[1,0,0], [1,1,0], [2,1,0], [2,2,0]],
-      [[7,6,0], [7,7,0], [8,7,0], [9,7,0]],
-      [[0,0,0], [1,0,0], [2,0,0], [2,1,0]],
+      [[5,0,0], [5,1,0], [6,1,0], [6,2,0]],
+      [[1,6,0], [1,7,0], [2,7,0], [3,7,0]],
+      [[5,1,0], [6,1,0], [7,1,0], [7,2,0]],
       [[7,4,2], [7,4,1], [8,4,1], [8,4,0]],
     ],
   },
@@ -40,8 +40,8 @@ export const levels = [
     name: "Five by Four",
     hole: pit(3, 2, 5, 4),
     pieces: [
-      [[0,7,1], [1,7,1], [2,7,1], [1,7,0], [2,7,0]],
-      [[3,0,0], [4,0,0], [3,0,1], [4,0,1], [3,0,2]],
+      [[7,6,1], [8,6,1], [9,6,1], [8,6,0], [9,6,0]],
+      [[6,1,0], [7,1,0], [6,1,1], [7,1,1], [6,1,2]],
       [[1,6,2], [1,6,1], [0,6,1], [1,6,0], [0,6,0]],
       [[7,7,2], [7,7,0], [7,6,2], [7,6,1], [7,6,0]],
     ],
@@ -50,6 +50,14 @@ export const levels = [
 
 export function start(index) {
   return { index, buried: 0, cells: levels[index].pieces[0], filled: [] };
+}
+
+export function spinPivot(cells) {
+  // The viewer looks along +x, -y. A bounding-box corner can be empty on L shapes.
+  const [x, y] = cells.reduce((nearest, cell) =>
+    cell[1] - cell[0] > nearest[1] - nearest[0] ? cell : nearest
+  );
+  return [x, y + 1];
 }
 
 export function transform(cells, key) {
@@ -67,8 +75,13 @@ export function transform(cells, key) {
     case "s": return cells.map(([x, y, z]) => [left - z - 1, y, x - left]);
     case "d": return cells.map(([x, y, z]) => [x, back + z, back - y - 1]);
     case "a": return cells.map(([x, y, z]) => [x, front - z - 1, y - front]);
-    case "e": return cells.map(([x, y, z]) => [right + front - y - 1, front + x - right, z]);
-    case "q": return cells.map(([x, y, z]) => [right + y - front, front + right - x - 1, z]);
+    case "e":
+    case "q": {
+      const [px, py] = spinPivot(cells);
+      return cells.map(([x, y, z]) => key === "e"
+        ? [px + py - y - 1, py + x - px, z]
+        : [px + y - py, py + px - x - 1, z]);
+    }
     default: return cells;
   }
 }

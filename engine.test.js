@@ -6,8 +6,8 @@ const solutions = [
   ["w", "w"],
   ["ww", "ss"],
   ["dw", "sd"],
-  ["qdd", "ess", "qdd", "sd"],
-  ["eaw", "qdw", "qaw", "qsa"],
+  ["qdd", "waw", "des", "sd"],
+  ["qas", "d", "aww", "awq"],
 ];
 
 assert.equal(levels.length, solutions.length);
@@ -33,11 +33,11 @@ solutions.forEach((paths, index) => {
   });
 });
 
-test("rolls pivot on the bottom edge and spins on the right, minimum-y corner", () => {
+test("rolls pivot on the bottom edge and spins on the viewer-facing vertical edge", () => {
   const cells = [[3,4,0], [4,4,0], [4,4,1]];
   assert.deepEqual(transform(cells, "w"), [[5,4,1], [5,4,0], [6,4,0]]);
-  assert.deepEqual(transform(cells, "e"), [[4,2,0], [4,3,0], [4,3,1]]);
-  assert.deepEqual(transform(cells, "q"), [[5,5,0], [5,4,0], [5,4,1]]);
+  assert.deepEqual(transform(cells, "e"), [[3,5,0], [3,6,0], [3,6,1]]);
+  assert.deepEqual(transform(cells, "q"), [[2,4,0], [2,3,0], [2,3,1]]);
   for (const [forward, reverse] of ["ws", "sw", "ad", "da"]) {
     assert.deepEqual(transform(transform(cells, forward), reverse), cells);
   }

@@ -7,11 +7,14 @@ const lines=[
   ['Roll with W, A, S, D. Two rolls forward, two back. Just like our ethics reforms.','A perfect fit. Even the auditors are applauding. We paid them to.'],
   ['Get each piece flat over an empty space and it’ll sink. The truth is heavier than it looks.','Nothing sticks to you. Except, apparently, public money.'],
   ['Use Q and E to spin around the white post. Start with Q. Spin is half the job.','The inquiry found no holes in our story. Technically correct.'],
-  ['Four loose ends. Try E first. If you slip up, Undo works better than a press conference.','All buried. Nobody will ever know. Congratulations on your appointment to the ethics committee.']
+  ['Four loose ends. Try Q first. If you slip up, Undo works better than a press conference.','All buried. Nobody will ever know. Congratulations on your appointment to the ethics committee.']
 ]
-const hints=[['W','W'],['W W','S S'],['D W','S D'],['Q D D','E S S','Q D D','S D'],['E A W','Q D W','Q A W','Q S A']]
+const hints=[['W','W'],['W W','S S'],['D W','S D'],['Q D D','W A W','D E S','S D'],['Q A S','D','A W W','A W Q']]
 let save={index:0,done:[],moves:[],sound:true}
 try{Object.assign(save,JSON.parse(localStorage.getItem('bury-v1')))}catch{}
+// Old replays with spins or changed spawn positions no longer reproduce the same board.
+if(!save.nearPivot && (save.index>=3 || save.moves.some(k=>'qe'.includes(k))))save.moves=[]
+save.nearPivot=true
 const history=[start(save.index)]
 for(const key of save.moves)history.push(move(history.at(-1),key))
 let audio, busy=false, pending=[]
@@ -151,7 +154,7 @@ $('help').onclick=()=>{
   $('title').textContent='How to play'
   $('content').innerHTML=`
     <p>Bury every piece in order. Cover the entire hole so the surface is level.</p>
-    <p><b>W A S D</b> or arrow keys roll the block. The ground arrow points forward (W), over the white edge.</p>
+    <p><b>W A S D</b> or arrow keys roll the block. Forward (W) is up and to the right.</p>
     <p><b>Q / E</b> spin left or right around the upright white line. Tap the same buttons on mobile.</p>
     <p>Land flat over free pit squares to sink automatically. You can roll across buried pieces.</p>
     <p><b>Z</b> undoes a move. <b>R</b> restarts the level.</p>

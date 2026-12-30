@@ -1,4 +1,4 @@
-import {levels} from './engine.js'
+import {levels,spinPivot} from './engine.js'
 
 // World axes: x runs up-right, y down-right, z up.
 const project = ([x,y,z]) => [31+42*(x+y), 283+22*(y-x)-51*z]
@@ -194,8 +194,10 @@ export function draw(state,key='',t=0,drop=0){
   filled.forEach((piece,i)=>blocks(ctx,piece,i,undefined,true))
   if(!cells.length)return
   const xs=cells.map(p=>p[0]),ys=cells.map(p=>p[1])
-  const x=key==='s'?Math.min(...xs):Math.max(...xs)+1
-  const y=key==='d'?Math.max(...ys)+1:Math.min(...ys)
+  const [px,py]=spinPivot(cells)
+  const spin=key==='q'||key==='e'
+  const x=spin?px:key==='s'?Math.min(...xs):Math.max(...xs)+1
+  const y=spin?py:key==='d'?Math.max(...ys)+1:Math.min(...ys)
   const angle=t*Math.PI/2*('saq'.includes(key)?-1:1)
   const c=Math.cos(angle),s=Math.sin(angle)
   function rotate([a,b,z]){
@@ -214,14 +216,12 @@ export function draw(state,key='',t=0,drop=0){
   blocks(ctx,cells,buried,rotate,drop>=1)
   ctx.restore()
   if(key)return
-  const axis=[[x,Math.max(...ys)+1,0],[x,y,0],[x,y,Math.max(...cells.map(p=>p[2]))+1.55]].map(project)
+  const axis=[[px,py,0],[px,py,Math.max(...cells.map(p=>p[2]))+1.55]].map(project)
   ctx.lineCap='round'
   polygon(ctx,axis,null,'#29203d',8)
   polygon(ctx,axis,null,'#fffae7',4)
-  const [a,b]=axis[2]
+  const [a,b]=axis[1]
   polygon(ctx,[[a-6,b+8],[a,b],[a+6,b+8]],null,'white',4)
   ctx.lineCap='butt'
-  const arrow=[[0,0],[-.65,-.48],[-.65,-.21],[-1.28,-.21],[-1.28,.21],[-.65,.21],[-.65,.48]]
-  polygon(ctx,arrow.map(([u,v])=>project([Math.min(...xs)+u-.18,y+.5+v,.05])),'#fff9cd','#312843',3)
 }
 const backdrop=board.cloneNode()
